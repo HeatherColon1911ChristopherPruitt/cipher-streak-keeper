@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run build:*)",
+      "Bash(cat:*)",
+      "Bash(chmod:*)",
+      "Bash(npx hardhat:*)",
+      "Bash(nvm install:*)",
+      "Bash(nvm use:*)",
+      "Bash(node:*)",
+      "Bash(source ~/.nvm/nvm.sh)",
+      "Bash(npm run dev:*)",
+      "Bash(curl:*)",
+      "Bash(./verify-setup.sh:*)",
+      "Bash(python3:*)",
+      "Bash(npm view:*)",
+      "Bash(find:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

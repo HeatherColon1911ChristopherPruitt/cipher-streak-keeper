@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CipherDays - Privacy-First Attendance Tracking</title>
+    <meta name="description" content="Decentralized attendance tracking with end-to-end encryption. Your data stays private on-chain." />
+    <meta name="author" content="Lovable" />
+
+    <meta property="og:title" content="CipherDays - Privacy-First Attendance Tracking" />
+    <meta property="og:description" content="Decentralized attendance tracking with end-to-end encryption. Your data stays private on-chain." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <!-- Load Zama FHE SDK before the app loads -->
+    <script type="module">
+      // Create a promise that resolves when SDK is loaded
+      window.relayerSDKLoaded = (async () => {
+        try {
+          // Load SDK as module and expose globally
+          const relayerSDK = await import('https://cdn.zama.ai/relayer-sdk-js/0.2.0/relayer-sdk-js.js');
+          window.relayerSDK = relayerSDK;
+          console.log('✅ Zama FHE SDK loaded from CDN');
+          console.log('Available methods:', Object.keys(relayerSDK));
+          return true;
+        } catch (error) {
+          console.error('❌ Failed to load Zama FHE SDK:', error);
+          return false;
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
